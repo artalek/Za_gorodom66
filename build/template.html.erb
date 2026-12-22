@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="<%= t[:lang] %>">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title><%= t[:title] %></title>
+<meta name="description" content="<%= h t[:description] %>">
+<meta name="keywords" content="<%= h t[:keywords] %>">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1E3B2F">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="<%= url %>">
+<link rel="alternate" hreflang="ru" href="<%= SITE[:domain] %>/">
+<link rel="alternate" hreflang="en" href="<%= SITE[:domain] %>/en/">
+<link rel="alternate" hreflang="x-default" href="<%= SITE[:domain] %>/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="<%= t[:logo_name] %> 66">
+<meta property="og:locale" content="<%= t[:locale] %>">
+<meta property="og:locale:alternate" content="<%= other[:locale] %>">
+<meta property="og:title" content="<%= h t[:og_title] %>">
+<meta property="og:description" content="<%= h t[:description] %>">
+<meta property="og:url" content="<%= url %>">
+<meta property="og:image" content="<%= SITE[:domain] %>/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<%= h t[:og_title] %>">
+<meta name="twitter:description" content="<%= h t[:description] %>">
+<meta name="twitter:image" content="<%= SITE[:domain] %>/assets/img/og-image.jpg">
+
+<link rel="icon" href="<%= a %>favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="<%= a %>assets/apple-touch-icon.png">
+<link rel="manifest" href="<%= a %>site.webmanifest">
+
+<link rel="preload" as="font" type="font/woff2" href="<%= a %>assets/fonts/cormorantgaramond-co3bmX5slCNuHLi8bLeY9MK7whWMhyjYrXtKky2F7i6C.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="<%= a %>assets/fonts/montserrat-JTUSjIg1_i6t8kCHKm459W1hyyTh89ZNpQ.woff2" crossorigin>
+<link rel="stylesheet" href="<%= a %>css/fonts.css?v=<%= ver %>">
+<link rel="preload" as="image" href="<%= a %>assets/img/house.webp" fetchpriority="high">
+<link rel="stylesheet" href="<%= a %>css/style.css?v=<%= ver %>">
+<script src="<%= a %>js/main.js?v=<%= ver %>" defer></script>
+<script>
+  (function (d) {
+    d.classList.add('js');
+    var m = new Date().getMonth(); // снег с ноября по март
+    if ((m >= 10 || m <= 2) && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('snowy');
+    try {
+      if (!sessionStorage.getItem('zg-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('intro');
+    } catch (e) {}
+  })(document.documentElement);
+</script>
+
+<script type="application/ld+json">
+<%= schema_json %>
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main"><%= t[:skip] %></a>
+
+<div class="preloader" aria-hidden="true">
+  <svg class="pre-logo" viewBox="0 0 64 64" fill="none">
+    <circle class="pre-ring" cx="32" cy="32" r="30" stroke="#D9A066" stroke-width="1.2"/>
+    <circle class="pre-sun" cx="45" cy="19" r="4.2" fill="#D9A066"/>
+    <path class="pre-roof" d="M10 37 32 14l22 23" stroke="#F4EEE3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="pre-tree" d="M32 24.5 25.5 33h4l-6 8h5.5L24 47.5h16L35 41h5.5l-6-8h4Z" fill="#A8BBA3"/>
+    <path class="pre-ground" d="M15 52h34" stroke="#D9A066" stroke-width="2.4" stroke-linecap="round"/>
+  </svg>
+  <p class="pre-text"><%= t[:intro] %></p>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5 9 7.4 7.3 9.5a12 12 0 0 0 7.2 7.2l2.1-1.7 3.9 2.4c.4.3.5.8.3 1.2-.9 1.9-2.6 2.9-4.6 2.4C9.6 19.6 4.4 14.4 3 8.3 2.5 6.3 3.5 4.6 5.4 3.7c.4-.2.9-.1 1.2.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2.5 14.6 5l3.6-.3.6 3.6 3 2-1.6 3.2 1.6 3.3-3 2-.6 3.6-3.6-.3L12 24l-2.6-2.4-3.6.3-.6-3.6-3-2 1.6-3.3L2.2 10l3-2 .6-3.6 3.6.3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m8.5 12.8 2.4 2.4 4.8-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-vat" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15h24l-2 12H6Z"/><path d="M3 15h26M10 10c0-2 2-2 2-4m4 4c0-2 2-2 2-4m4 4c0-2 2-2 2-4M9 27v2m14-2v2"/></symbol>
+  <symbol id="i-sauna" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28h24M6 28V16l10-8 10 8v12"/><path d="M12 28v-7h8v7M12 10c0-2 1.5-2 1.5-4M18.5 10c0-2 1.5-2 1.5-4"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 29c-5.5 0-9-3.6-9-8.4C7 14 13 12 13 4c4 2.5 6 6 6 9.5 1.2-.7 2-2 2.3-3.5C24 12.5 25 16.5 25 20.6 25 25.4 21.5 29 16 29Z"/><path d="M16 29c-2.2 0-3.6-1.6-3.6-3.6 0-2.7 3.6-4.2 3.6-7.4 2.2 1.6 3.6 4.4 3.6 7.4 0 2-1.4 3.6-3.6 3.6Z"/></symbol>
+  <symbol id="i-swing" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h26M9 5l-3 16m17-16 3 16M5 21h22c0 3.3-2.7 6-6 6H11c-3.3 0-6-2.7-6-6Z"/></symbol>
+  <symbol id="i-grill" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h24a12 12 0 0 1-24 0ZM10 23l-3 6m15-6 3 6M16 25v4M11 9c0-2 1.5-2 1.5-4m4 4c0-2 1.5-2 1.5-4m4 4c0-2 1.5-2 1.5-4"/></symbol>
+  <symbol id="i-kitchen" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="17" r="8"/><circle cx="16" cy="17" r="4"/><path d="M3 5v7a2 2 0 0 0 4 0V5M5 12v15M27 5c-2 0-3 3-3 7h3v15"/></symbol>
+  <symbol id="i-baby" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8v20M27 8v20M5 22h22M5 14h22M10 14v8m5-8v8m5-8v8"/><path d="M5 8c0-2 22-2 22 0"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h20v14H6ZM2 25h28l-2 2H4Z"/><path d="M12 14l3 3 5-6"/></symbol>
+  <symbol id="i-vk" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h3.5c.3 5 2.2 7.1 3.7 7.5V5h3.3v4.3c1.5-.2 3-2.1 3.6-4.3h3.3c-.5 2.7-2.4 4.7-3.8 5.5 1.4.7 3.6 2.5 4.4 6.5h-3.7c-.6-2.1-2.1-3.8-3.8-4v4h-.5C6.1 17 3.3 12.4 3 5Z"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path fill="currentColor" d="m3 10 17-6c1-.3 1.4.2 1.1 1.5l-2.9 14c-.2 1-1 1.2-1.7.6l-4.5-3.4-2.2 2.1c-.3.3-.6.4-1 .4l.4-4.9L18 7c.4-.3-.1-.5-.6-.2L6.5 13.7 3 12.6c-1.2-.4-1.2-1.9 0-2.6Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.7a8.5 8.5 0 1 1 16.2-4.1Z"/><path d="m8.3 7 1.6 2.8-1 1.1c.8 1.6 1.7 2.4 3.5 3.3l1.2-1.3 2.8 1.5c.1 2-1.6 2.5-3.2 1.8-3.2-1.2-5.6-3.6-6.3-6.4C6.5 8.3 7 7.1 8.3 7Z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 22v-5l3-7h16l3 7v5ZM5 22v3h4v-3m14 0v3h4v-3M5 17h22"/><circle cx="10" cy="19.5" r="1"/><circle cx="22" cy="19.5" r="1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M26 19A11 11 0 1 1 13 6a9 9 0 0 0 13 13Z"/><path d="M22 5v4m-2-2h4"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="13" r="2.5"/><circle cx="14" cy="8" r="2.5"/><circle cx="20" cy="8" r="2.5"/><circle cx="25" cy="13" r="2.5"/><path d="M17 15c-4 0-7 5-7 8s3 3 7 2c4 1 7 1 7-2s-3-8-7-8Z"/><path d="M4 4l24 24"/></symbol>
+  <symbol id="i-wc" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h7v12H7ZM5 16h22c0 5-3.500 8-8 8h-4c-4 0-8-2-10-8ZM13 24l-1 5h9l-1-5M7 8h3"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a17 17 0 0 1 24 0M8 17a11 11 0 0 1 16 0M12 21.5a5 5 0 0 1 8 0"/><circle cx="16" cy="25.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3 6 7v8c0 7 4.5 11.5 10 14 5.5-2.5 10-7 10-14V7Z"/><path d="m11.5 16 3 3 6-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 29s9-8.5 9-16a9 9 0 0 0-18 0c0 7.5 9 16 9 16Z"/><circle cx="16" cy="13" r="3.2"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 32 32"><path d="M7 26C-1 10 15 4 28 4c0 14-5 24-19 21M5 29 22 11" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+</svg>
+
+<div class="scroll-line" aria-hidden="true"><span></span></div>
+<header class="header">
+  <div class="wrap">
+    <a class="logo" href="<%= a %><%= t[:path] %>index.html" aria-label="<%= t[:logo_name] %> 66">
+      <img src="<%= a %>assets/logo-mark.svg" width="46" height="46" alt="">
+      <span class="logo-text"><span class="logo-name"><%= t[:logo_name] %></span><span class="logo-sub"><%= t[:logo_sub] %> · 66</span></span>
+    </a>
+    <div class="header-tools">
+      <div class="lang" role="group" aria-label="Язык / Language">
+        <a href="<%= a %>index.html" hreflang="ru" lang="ru" aria-current="<%= t[:lang] == 'ru' %>">RU</a>
+        <a href="<%= a %>en/index.html" hreflang="en" lang="en" aria-current="<%= t[:lang] == 'en' %>">EN</a>
+      </div>
+      <a class="btn btn-sm" href="<%= SITE[:booking] %>" target="_blank" rel="noopener"><%= t[:book] %></a>
+      <button class="burger" type="button" aria-label="<%= t[:menu] %>" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span><b aria-hidden="true"><%= t[:menu] %></b></button>
+    </div>
+  </div>
+</header>
+<nav class="nav" id="nav" aria-label="<%= t[:menu] %>">
+  <div class="nav-inner">
+    <ul class="nav-links">
+<% t[:nav].each_with_index do |(href, label), i| -%>
+      <li style="--i:<%= i %>"><a href="<%= href %>"><%= label %></a></li>
+<% end -%>
+    </ul>
+    <div class="nav-side">
+      <div class="nav-photo"><img data-src="<%= a %>assets/img/gallery/vat-03.webp" alt="" width="1200" height="1600"></div>
+      <a class="nav-phone" href="tel:<%= SITE[:phone] %>"><%= SITE[:phone_view] %></a>
+      <p class="nav-addr"><%= t[:loc_addr] %></p>
+      <div class="nav-mobile">
+        <div class="lang" role="group" aria-label="Язык / Language">
+          <a href="<%= a %>index.html" hreflang="ru" lang="ru" aria-current="<%= t[:lang] == 'ru' %>">RU</a>
+          <a href="<%= a %>en/index.html" hreflang="en" lang="en" aria-current="<%= t[:lang] == 'en' %>">EN</a>
+        </div>
+        <a class="btn btn-sm" href="<%= SITE[:booking] %>" target="_blank" rel="noopener"><%= t[:book] %></a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <picture class="hero-media">
+      <img src="<%= a %>assets/img/house.webp" width="1507" height="1044" alt="<%= h t[:hero_alt] %>" fetchpriority="high">
+    </picture>
+    <canvas class="hero-fx" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <p class="eyebrow"><%= t[:hero_eyebrow] %></p>
+      <h1 id="hero-title" data-split><%= t[:hero_h1] %></h1>
+      <p class="hero-sub"><%= t[:hero_sub] %></p>
+      <div class="hero-cta">
+        <a class="btn" href="<%= SITE[:booking] %>" target="_blank" rel="noopener"><%= t[:book_house] %> <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#contacts"><%= t[:write] %></a>
+      </div>
+      <ul class="hero-facts">
+<% t[:facts].each do |num, label| -%>
+        <li><b data-count><%= num %></b><span><%= label %></span></li>
+<% end -%>
+      </ul>
+    </div>
+    <a class="scroll-hint" href="#features" aria-label="↓"><span></span></a>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+<% 2.times do -%>
+      <div class="marquee-group">
+<% t[:marquee].each do |m| -%>
+        <span><%= m %></span><svg><use href="#i-leaf"/></svg>
+<% end -%>
+      </div>
+<% end -%>
+    </div>
+  </div>
+
+  <section class="section" id="features" aria-labelledby="feat-title">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="eyebrow"><%= t[:feat_eyebrow] %></p>
+        <h2 class="h2" id="feat-title"><%= t[:feat_h2] %></h2>
+        <p class="lead"><%= t[:feat_lead] %></p>
+      </div>
+      <div class="features">
+<% t[:features].each_with_index do |(icon, title, text), i| -%>
+        <article class="feature tilt reveal" style="transition-delay:<%= (i % 4) * 80 %>ms">
+          <div class="feature-icon"><svg><use href="#i-<%= icon %>"/></svg></div>
+          <h3><%= title %></h3>
+          <p><%= text %></p>
+        </article>
+<% end -%>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title" style="padding-top:0">
+    <div class="wrap split">
+      <div class="split-media reveal">
+        <img class="main" src="<%= a %>assets/img/terrace.jpg" width="1280" height="695" alt="<%= h t[:terrace_alt] %>" loading="lazy">
+        <img class="float" src="<%= a %>assets/img/thumbs/details-02.jpg" width="480" height="640" alt="<%= h t[:terrace2_alt] %>" loading="lazy">
+        <div class="badge"><svg><use href="#i-check"/></svg><div><b><%= t[:about_badge][0] %></b><span><%= t[:about_badge][1] %></span></div></div>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow"><%= t[:about_eyebrow] %></p>
+        <h2 class="h2" id="about-title"><%= t[:about_h2] %></h2>
+        <p class="lead"><%= t[:about_text] %></p>
+        <ul class="checks">
+<% t[:about_checks].each do |c| -%>
+          <li><%= c %></li>
+<% end -%>
+        </ul>
+        <a class="btn btn-dark" href="<%= SITE[:booking] %>" target="_blank" rel="noopener"><%= t[:book_house] %> <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cinema" aria-labelledby="cine-title">
+    <div class="cinema-sticky">
+      <div class="cinema-frame">
+        <img src="<%= a %>assets/img/gallery/vat-03.webp" width="960" height="1280" alt="<%= h t[:cine_alt] %>" loading="lazy">
+        <div class="cinema-text">
+          <p class="eyebrow"><%= t[:cine_kicker] %></p>
+          <h2 class="h2" id="cine-title"><%= t[:cine_h] %></h2>
+          <p><%= t[:cine_text] %></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rooms-section" id="inside" aria-labelledby="rooms-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow"><%= t[:rooms_eyebrow] %></p>
+        <h2 class="h2" id="rooms-title"><%= t[:rooms_h2] %></h2>
+        <p class="lead"><%= t[:rooms_lead] %></p>
+      </div>
+      <div class="rooms">
+<% t[:rooms].each_with_index do |(cat, img, title, tag, text), i| -%>
+        <a class="room reveal" href="#gallery" data-open-cat="<%= cat %>" style="transition-delay:<%= i * 80 %>ms; text-decoration:none">
+          <img src="<%= a %><%= img == 'bedroom' ? 'assets/img/bedroom.jpg' : "assets/img/gallery/#{img}.webp" %>" alt="<%= h t[:rooms_alt][img] %>" loading="lazy" width="600" height="800">
+          <div class="room-body">
+            <span class="room-tag"><%= tag %></span>
+            <h3><%= title %></h3>
+            <p><%= text %></p>
+          </div>
+        </a>
+<% end -%>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="relax" aria-labelledby="exp-title">
+    <svg class="leaf-deco" aria-hidden="true"><use href="#i-leaf"/></svg>
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow"><%= t[:exp_eyebrow] %></p>
+        <h2 class="h2" id="exp-title"><%= t[:exp_h2] %></h2>
+        <p class="lead"><%= t[:exp_lead] %></p>
+      </div>
+      <div class="exp-grid">
+<% t[:exps].each_with_index do |(cat, img, title, text), i| -%>
+        <a class="exp exp-<%= i + 1 %> reveal" href="#gallery" data-open-cat="<%= cat %>">
+          <img src="<%= a %>assets/img/gallery/<%= img %>.webp" alt="<%= h t[:exp_alt][img] %>" loading="lazy" width="1200" height="1600">
+          <div class="exp-body"><h3><%= title %></h3><p><%= text %></p></div>
+        </a>
+<% end -%>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="audience" aria-labelledby="aud-title">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="eyebrow"><%= t[:aud_eyebrow] %></p>
+        <h2 class="h2" id="aud-title"><%= t[:aud_h2] %></h2>
+      </div>
+      <div class="audience">
+<% t[:audience].each_with_index do |(title, text), i| -%>
+        <article class="aud reveal" style="transition-delay:<%= i * 80 %>ms"><h3><%= title %></h3><p><%= text %></p></article>
+<% end -%>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gallery-section" id="gallery" aria-labelledby="gal-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow"><%= t[:gal_eyebrow] %></p>
+        <h2 class="h2" id="gal-title"><%= t[:gal_h2] %></h2>
+        <p class="lead"><%= t[:gal_lead] %></p>
+      </div>
+      <div class="filters" role="group" aria-label="<%= t[:gal_eyebrow] %>">
+        <button type="button" data-filter="all" aria-pressed="true"><%= t[:gal_all] %> <small><%= total %></small></button>
+<% GALLERY.each do |cat, n| -%>
+        <button type="button" data-filter="<%= cat %>" aria-pressed="false"><%= t[:cats][cat] %> <small><%= n %></small></button>
+<% end -%>
+      </div>
+      <div class="gallery">
+<% GALLERY.each do |cat, n| -%>
+<% (1..n).each do |k| name = format('%s-%02d', cat, k) -%>
+        <a href="<%= a %>assets/img/gallery/<%= name %>.webp" data-cat="<%= cat %>" data-title="<%= t[:cats][cat] %>"><img src="<%= a %>assets/img/thumbs/<%= name %>.jpg" alt="<%= t[:cats][cat] %> - <%= t[:photo_alt] %> <%= k %>" loading="lazy" decoding="async" width="480" height="640"></a>
+<% end -%>
+<% end -%>
+      </div>
+      <div class="gallery-more"><button type="button" class="btn btn-outline" data-more><%= t[:gal_more] %> (<%= total %>)</button></div>
+    </div>
+  </section>
+
+  <section class="section reviews-section" id="reviews" aria-labelledby="rev-title">
+    <div class="wrap reviews-wrap">
+      <div class="rating reveal">
+        <p class="eyebrow"><%= t[:rev_eyebrow] %></p>
+        <h2 class="h2" id="rev-title"><%= t[:rev_h2] %></h2>
+        <div class="rating-score">
+          <b><%= SITE[:rating] %></b>
+          <div>
+            <span class="stars" role="img" aria-label="<%= t[:rev_stars] %>"><% 5.times do %><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5L2.5 9.500l6.600-.9Z"/></svg><% end %></span>
+            <span class="rating-count"><%= t[:rev_count] %></span>
+            <small><%= t[:rev_date] %></small>
+          </div>
+        </div>
+        <a class="btn" href="<%= SITE[:reviews_url] %>" target="_blank" rel="noopener"><%= t[:rev_btn] %> <svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="reviews" tabindex="0" aria-label="<%= t[:rev_eyebrow] %>">
+<% t[:reviews].each_with_index do |(icon, who, date, text), i| -%>
+        <li class="review reveal" style="transition-delay:<%= (i % 2) * 90 %>ms"><svg aria-hidden="true"><use href="#i-<%= icon %>"/></svg><p><%= text %></p><footer><b><%= who %></b><span><%= date %></span></footer></li>
+<% end -%>
+      </ul>
+      <p class="reviews-note"><%= t[:rev_note] %></p>
+    </div>
+  </section>
+
+  <section class="section prices-section" id="prices" aria-labelledby="price-title">
+    <div class="glow glow-1" aria-hidden="true"></div>
+    <div class="glow glow-2" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="eyebrow"><%= t[:price_eyebrow] %></p>
+        <h2 class="h2" id="price-title"><%= t[:price_h2] %></h2>
+        <p class="lead"><%= t[:price_lead] %></p>
+      </div>
+      <div class="prices-grid">
+        <div class="price-cards">
+<% t[:price_cards].each_with_index do |(name, price, note), i| -%>
+          <article class="price-card tilt reveal<%= ' is-accent' if i == 2 %>">
+            <h3><%= name %></h3>
+            <p class="price"><b data-count><%= fmt(price) %></b> <span><%= t[:per_night] %></span></p>
+            <p class="price-note"><%= note %></p>
+          </article>
+<% end -%>
+          <div class="extras reveal">
+<% t[:extras].each do |name, price, note| -%>
+            <div class="extra"><span><%= name %><small><%= note %></small></span><b><%= price %></b></div>
+<% end -%>
+          </div>
+        </div>
+        <form class="calc reveal" data-calc onsubmit="return false"
+              data-prices="<%= h JSON.generate(wd: SITE[:price_weekday], we: SITE[:price_weekend], peak: SITE[:price_peak], guest: SITE[:price_guest], base: SITE[:guests_base], sauna: SITE[:price_sauna], vat: SITE[:price_vat]) %>"
+              data-booking="<%= SITE[:booking] %>" data-wa="<%= SITE[:whatsapp] %>"
+              data-i18n="<%= h JSON.generate(calc_i18n) %>">
+          <h3><%= t[:calc_title] %></h3>
+          <div class="calc-dates">
+            <label><span><%= t[:calc_in] %></span><input type="date" name="in" required></label>
+            <label><span><%= t[:calc_out] %></span><input type="date" name="out" required></label>
+          </div>
+          <div class="calc-dates calc-opts">
+            <label><span><%= t[:calc_guests] %></span><select name="guests">
+<% (1..SITE[:guests_max]).each do |n| -%>
+              <option value="<%= n %>"<%= ' selected' if n == SITE[:guests_base] %>><%= n %></option>
+<% end -%>
+            </select></label>
+            <label><span><%= t[:calc_sauna] %></span><select name="sauna">
+              <option value="0"><%= t[:calc_sauna_no] %></option>
+<% (SITE[:sauna_min]..6).each do |n| -%>
+              <option value="<%= n %>"><%= n %> <%= t[:calc_hour] %> · <%= fmt(n * SITE[:price_sauna]) %> ₽</option>
+<% end -%>
+            </select></label>
+          </div>
+          <p class="calc-hint"><%= t[:calc_guests_note] %></p>
+          <label class="switch"><input type="checkbox" name="vat"><span class="switch-ui"></span><span><%= t[:calc_vat] %> <small>+<%= fmt(SITE[:price_vat]) %> ₽</small></span></label>
+          <ul class="calc-lines" data-lines></ul>
+          <div class="calc-total"><span><%= t[:calc_total] %></span><output data-total>0 ₽</output></div>
+          <p class="calc-deposit"><%= t[:calc_deposit] %></p>
+          <div class="calc-actions">
+            <a class="btn" data-book href="<%= SITE[:booking] %>" target="_blank" rel="noopener"><%= t[:calc_book] %> <svg><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-outline" data-wa-link href="<%= SITE[:whatsapp] %>" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> <%= t[:calc_wa] %></a>
+          </div>
+          <p class="calc-note"><%= t[:calc_note] %></p>
+        </form>
+      </div>
+      <h3 class="rules-title reveal"><%= t[:rules_title] %></h3>
+      <ul class="rules">
+<% t[:rules].each_with_index do |(icon, title, text), i| -%>
+        <li class="reveal" style="transition-delay:<%= i * 60 %>ms"><svg><use href="#i-<%= icon %>"/></svg><b><%= title %></b><span><%= text %></span></li>
+<% end -%>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section gift-section" id="gift" aria-labelledby="gift-title">
+    <div class="wrap">
+      <div class="gift reveal">
+        <div class="gift-text">
+          <p class="eyebrow"><%= t[:gift_eyebrow] %></p>
+          <h2 class="h2" id="gift-title"><%= t[:gift_h2] %></h2>
+          <p class="lead"><%= t[:gift_lead] %></p>
+          <p class="gift-term"><%= t[:gift_term] %></p>
+          <div class="gift-actions">
+            <a class="btn" href="<%= SITE[:whatsapp] %>?text=<%= url_encode t[:gift_msg] %>" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> <%= t[:gift_btn] %></a>
+            <a class="btn btn-ghost" href="tel:<%= SITE[:phone] %>"><svg><use href="#i-phone"/></svg> <%= SITE[:phone_view] %></a>
+          </div>
+        </div>
+        <div class="gift-photo"><img src="<%= a %>assets/img/gallery/vat-01.webp" alt="<%= h t[:gift_alt] %>" loading="lazy" width="1200" height="1600"></div>
+        <span class="gift-ribbon" aria-hidden="true"></span>
+        <svg class="gift-bow" viewBox="0 0 200 150" aria-hidden="true">
+          <defs>
+            <linearGradient id="bow-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DDAE"/><stop offset=".5" stop-color="#D9A066"/><stop offset="1" stop-color="#95602F"/></linearGradient>
+            <linearGradient id="bow-b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DDAE"/><stop offset=".5" stop-color="#D9A066"/><stop offset="1" stop-color="#95602F"/></linearGradient>
+          </defs>
+          <path d="M94 64C80 84 66 106 46 138l21-5 11 16c10-28 18-52 26-80Z" fill="url(#bow-a)"/>
+          <path d="M106 64c14 20 28 42 48 74l-21-5-11 16C112 121 104 97 96 69Z" fill="url(#bow-b)"/>
+          <path d="M100 60C78 26 40 2 18 14-2 25 2 74 22 86c20 11 56-4 78-26Z" fill="url(#bow-a)"/>
+          <path d="M100 60c22-34 60-58 82-46 20 11 16 60-4 72-20 11-56-4-78-26Z" fill="url(#bow-b)"/>
+          <path d="M92 58C72 40 46 28 32 36c-11 7-8 30 3 35 14 6 38-2 57-13Z" fill="#7A4C22" opacity=".55"/>
+          <path d="M108 58c20-18 46-30 60-22 11 7 8 30-3 35-14 6-38-2-57-13Z" fill="#7A4C22" opacity=".55"/>
+          <rect x="84" y="42" width="32" height="36" rx="11" fill="url(#bow-a)"/>
+          <path d="M93 47c-3 8-3 18 0 26M107 47c3 8 3 18 0 26" fill="none" stroke="#7A4C22" stroke-opacity=".4" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section location" id="location" aria-labelledby="loc-title">
+    <div class="wrap loc-grid">
+      <div class="reveal">
+        <p class="eyebrow"><%= t[:loc_eyebrow] %></p>
+        <h2 class="h2" id="loc-title"><%= t[:loc_h2] %></h2>
+        <p class="lead"><%= t[:loc_text] %></p>
+        <address class="loc-addr"><svg><use href="#i-pin"/></svg><span><%= t[:loc_addr] %></span></address>
+        <ul class="checks">
+<% t[:loc_points].each do |p| -%>
+          <li><%= p %></li>
+<% end -%>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn btn-dark" href="<%= SITE[:yandex_maps] %>" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg> <%= t[:ymaps] %></a>
+          <a class="btn btn-outline" href="<%= SITE[:gis] %>" target="_blank" rel="noopener"><%= t[:gis_name] %></a>
+        </div>
+      </div>
+      <div class="map reveal" data-map="<%= SITE[:map_widget] %>" data-title="<%= h t[:loc_map_title] %>">
+        <img src="<%= a %>assets/img/thumbs/nature-03.jpg" alt="" loading="lazy" width="480" height="640">
+        <div class="map-overlay">
+          <div class="map-badge"><b data-count>20</b><span><%= t[:min] %></span></div>
+          <p><%= t[:loc_route] %></p>
+          <button type="button" class="btn btn-sm" data-map-load><%= t[:loc_map_btn] %></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-wrap">
+      <div class="reveal">
+        <p class="eyebrow"><%= t[:faq_eyebrow] %></p>
+        <h2 class="h2" id="faq-title"><%= t[:faq_h2] %></h2>
+        <p class="lead"><%= t[:faq_lead] %></p>
+        <a class="btn btn-outline" style="margin-top:1.8rem" href="tel:<%= SITE[:phone] %>"><svg><use href="#i-phone"/></svg> <%= SITE[:phone_view] %></a>
+      </div>
+      <div class="faq reveal">
+<% t[:faq].each_with_index do |(q, ans), i| -%>
+        <details<%= ' open' if i == 0 %>><summary><%= q %></summary><p><%= ans %></p></details>
+<% end -%>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta" id="contacts" aria-labelledby="cta-title">
+    <div class="cta-bg"><img src="<%= a %>assets/img/gallery/nature-02.webp" alt="" loading="lazy" width="1200" height="1600"></div>
+    <div class="wrap cta-grid">
+      <div class="reveal">
+        <p class="eyebrow"><%= t[:cta_eyebrow] %></p>
+        <h2 class="h2" id="cta-title"><%= t[:cta_h2] %></h2>
+        <p class="lead"><%= t[:cta_text] %></p>
+        <div class="hero-cta">
+          <a class="btn" href="<%= SITE[:booking] %>" target="_blank" rel="noopener"><%= t[:book_house] %> <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <h3><%= t[:contact_h3] %></h3>
+        <p><%= t[:contact_text] %></p>
+        <a class="phone" href="tel:<%= SITE[:phone] %>"><%= SITE[:phone_view] %></a>
+        <div class="socials">
+          <a href="<%= SITE[:whatsapp] %>" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+          <a href="<%= SITE[:telegram] %>" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram</a>
+        </div>
+        <p class="socials-title"><%= t[:follow] %></p>
+        <div class="socials">
+          <a href="<%= SITE[:vk] %>" target="_blank" rel="noopener"><svg><use href="#i-vk"/></svg><%= t[:vk_name] %></a>
+          <a href="<%= SITE[:telegram_channel] %>" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg><%= t[:tg_channel] %></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="logo" href="#main" aria-label="<%= t[:logo_name] %> 66">
+          <img src="<%= a %>assets/logo-mark.svg" width="46" height="46" alt="">
+          <span class="logo-text"><span class="logo-name"><%= t[:logo_name] %></span><span class="logo-sub"><%= t[:logo_sub] %> · 66</span></span>
+        </a>
+        <p class="footer-tag"><%= t[:footer_tag] %></p>
+      </div>
+      <nav aria-label="<%= t[:menu] %>">
+        <ul>
+<% t[:nav].each do |href, label| -%>
+          <li><a href="<%= href %>"><%= label %></a></li>
+<% end -%>
+        </ul>
+      </nav>
+      <div>
+        <a href="tel:<%= SITE[:phone] %>" style="font-family:var(--serif);font-size:1.6rem;color:#fff"><%= SITE[:phone_view] %></a>
+        <p style="margin-top:.4rem"><a href="<%= SITE[:booking] %>" target="_blank" rel="noopener" style="color:var(--amber)"><%= t[:book_house] %> →</a></p>
+        <div class="footer-social">
+          <a href="<%= SITE[:telegram_channel] %>" target="_blank" rel="noopener" aria-label="<%= t[:tg_channel] %>"><svg aria-hidden="true"><use href="#i-tg"/></svg></a>
+          <a href="<%= SITE[:vk] %>" target="_blank" rel="noopener" aria-label="<%= t[:vk_name] %>"><svg aria-hidden="true"><use href="#i-vk"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> <%= t[:brand] %>. <%= t[:footer_rights] %></span>
+      <span><%= t[:footer_photo] %></span>
+    </div>
+    <p class="footer-dev"><%= t[:footer_dev] %> <a href="https://ralets.me" target="_blank" rel="noopener">ralets.me</a></p>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn call" href="tel:<%= SITE[:phone] %>" aria-label="<%= t[:call] %>"><svg><use href="#i-phone"/></svg></a>
+  <a class="btn" href="<%= SITE[:booking] %>" target="_blank" rel="noopener"><%= t[:book_house] %></a>
+</div>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="<%= t[:gal_eyebrow] %>">
+  <button class="lb-btn lb-close" type="button" aria-label="<%= t[:lb_close] %>"><svg><use href="#i-close"/></svg></button>
+  <button class="lb-btn lb-prev" type="button" aria-label="<%= t[:lb_prev] %>"><svg><use href="#i-arrow"/></svg></button>
+  <figure><img src="" alt=""><figcaption></figcaption></figure>
+  <button class="lb-btn lb-next" type="button" aria-label="<%= t[:lb_next] %>"><svg><use href="#i-arrow"/></svg></button>
+</div>
+</body>
+</html>

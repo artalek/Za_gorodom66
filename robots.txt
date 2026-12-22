@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /build/
+
+Sitemap: https://zagorodom66.ru/sitemap.xml

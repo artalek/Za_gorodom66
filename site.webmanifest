@@ -1,0 +1,12 @@
+{
+  "name": "За городом 66",
+  "short_name": "За городом",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F4EEE3",
+  "theme_color": "#1E3B2F",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
